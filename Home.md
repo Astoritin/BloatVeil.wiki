@@ -15,6 +15,7 @@ BloatVeil, 一个针对系统的预装软件们的消失戏法（预装软件，
 - [Magisk](https://github.com/topjohnwu/Magisk) (Recommend!/推荐!)
 - [KernelSU](https://github.com/tiann/KernelSU)
 - [APatch](https://github.com/bmax121/APatch)   
+   
 *For KernelSU/APatch, you may need to flash [MetaModule](https://kernelsu.org/guide/metamodule.html) before flashing BloatVeil*   
 *对 KernelSU/APatch, 在刷入 BloatVeil 前你可能需要刷入[元模块](https://kernelsu.org/zh_CN/guide/metamodule.html)*
    
