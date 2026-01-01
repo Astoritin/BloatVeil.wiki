@@ -81,6 +81,7 @@ In `settings.conf`, the default value of BloatVeil is `MB` (Mount Bind), since t
 - `MB` (Mount Bind), 是在绝大多数ROM内的各种Root方案通用的方法。
 - `MR` (Magisk Replace), 是 Magisk 专用的方法。
 - `MN` (Make Node), 是 Magisk 28102+、KernelSU 和 APatch 可用的方法。
+- `ME` (Mount Empty apkfile), 是近乎所有的支持挂载的Root方案通用的方法。
 > 在`settings.conf`中，默认值为 `MB` (Mount Bind)，因为该方案兼容性最高。
 2. **`mb_umount_bind`**: 当 `hide_mode` 被设定为 `MB` (Mount Bind) 且该选项被启用时，BloatVeil 会卸载由自身创建的挂载点，进而隐藏被处理的痕迹，默认情况下为`true`(启用)。
 > 正常情况下无需修改该选项的状态。
