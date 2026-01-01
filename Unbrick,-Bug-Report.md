@@ -10,7 +10,7 @@ BloatVeil 内置救砖机制，当检测到手机启动时间过长，会自动�
 默认的等待时长是120秒（2分钟），也就是说 BloatVeil 会在等待2分钟后自我禁用并重新启动。   
 若你的系统正在更新，请临时禁用或卸载该模块，之后再安装。
 
-# Issues Report / 问题报告
+# Bug Report / 问题报告
 
 Logs are saved in `/data/adb/bloat_veil/logs`, you can review them and submit them when reporting issues.   
 **When reporting issues, please simply zip the entire `bloat_veil` folder and upload it.**
