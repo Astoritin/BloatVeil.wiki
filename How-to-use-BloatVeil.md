@@ -18,12 +18,12 @@ _For example, I need to uninstall XiaoAi Voice Assistant, so I will get the dire
 _例如：我需要卸载小爱同学，那么我会通过 AppManager 查看小爱同学所在的文件夹，得知其名字是 VoiceAssistAndroidT，然后将 VoiceAssistAndroidT 复制到 targets.txt ，回车并保存更改后重启设备。_
 
 ## Notes / 注意
-1. `targets.txt` supports commenting out entire lines with the "#" symbol. BloatVeil will ignore commented lines and empty lines.
+1. `targets.txt` supports commenting out entire lines with the "#" symbol. BloatVeil will ignore comment contents, comment lines and empty lines.
 2. BloatVeil supports custom paths, for example: `/system/app/MiVideo`. In this case, BloatVeil will directly process the custom path without scanning other system directories.
 3. To save the time and reduce the cost of resources, now BloatVeil will update the items of `targets.txt` into the system path bloatwares located in automatically in each time booting. You can read the chapter `Config File` to know.
 4. If the resource directory starts with `/data`, it means the app was installed as first booting after the initial of ROM setup. You can uninstall it manually and should NOT add it to `targets.txt`, as BloatVeil's processing will not affect such apps.
 ***
-1. `targets.txt` 支持"#"号注释整行和项目旁存在注释，BloatVeil 不会处理被注释掉的行和空行。
+1. `targets.txt` 支持"#"号注释整行和项目旁存在注释，BloatVeil 不会处理注释内容、被注释掉的行和空行。
 2. BloatVeil 支持自定义路径，例如：`/system/app/MiVideo`。此时 BloatVeil 会直接处理该自定义路径而不会再扫描其他系统文件夹。
 3. 为了节省时间和减少资源消耗，现在`targets.txt`会随着每次系统启动自动更新为预装APP对应的系统目录，你可以查阅“配置文件”部分进行了解。
 4. 若你看到的资源目录以 `/data` 开头，则说明该APP是安装完ROM后的第一次初始化安装上的，实质上属于用户应用，只是内置于ROM的刷机包的特定目录。这类应用可以自行卸载，并且只有恢复出厂设置时才可能重新被自动安装，请不要加入到 `targets.txt` 中，因为BloatVeil的处理也不会对这类软件生效。
@@ -48,13 +48,14 @@ In `settings.conf`, the default value of BloatVeil is `MB` (Mount Bind), since t
 - `MN` (Make Node), 是 Magisk 28102+、KernelSU 和 APatch 可用的方法。
 - `ME` (Mount Empty apkfile), 是近乎所有的支持挂载的Root方案通用的方法。
 > 在`settings.conf`中，默认值为 `MB` (Mount Bind)，因为该方案兼容性最高。
+> 
 2. **`mb_umount_bind`**: 当 `hide_mode` 被设定为 `MB` (Mount Bind) 且该选项被启用时，BloatVeil 会卸载由自身创建的挂载点，进而隐藏被处理的痕迹，默认情况下为`true`(启用)。
 > 正常情况下无需修改该选项的状态。
 ### Brick Rescue / 救砖
 1. **`brick_rescue`**: To set if module inbuilt brick rescue mode has enabled. The default value is `true`.
 > If setting `brick_rescue=false`, BloatVeil will do NOTHING if detecting device cannot boot.
 2. **`brick_timeout`**: Sets the timeout for determining if the device has bricked. It requires a positive integer, measured in seconds.
-> If it is not set in `settings.conf`, the default value is `300 seconds (5 minutes)`.
+> If it is not set in `settings.conf`, the default value is `120 seconds (2 minutes)`.
 3. **`brick_and_disable`**: Determines whether the module should automatically disable itself when the device is detected as bricked. By default, it is set to `true` (enabled), but you can set it to `false` to disable this feature.
 > When enabled, the module will disable itself to prevent further issues. If you set it to `false`, the module will only skip mounting without disabling itself. This allows you to troubleshoot and reboot the system after removing unstable items from `targets.txt`, without needing to re-enable the module via Root manager manually.
 4. **`last_worked_target_list`**: The worked target list at the last time feature. BloatVeil will backup the latest `targets.txt` can boot successfully, and restore it and reboot again as detecting device cannot boot. It is set to `true` (enable).
@@ -63,7 +64,7 @@ In `settings.conf`, the default value of BloatVeil is `MB` (Mount Bind), since t
 1. **`brick_rescue`**：设定是否启用模块内置的救砖模式，默认情况下为`true`。
 > 若设定 `brick_rescue=false`，则在检测到无法开机时，BloatVeil不会采取任何行动。
 2. **`brick_timeout`**：设定判断设备变砖的时限(Timeout)，要求正整数，以秒为单位。
-> 如果不在`settings.conf`中指定，则默认值是`300`秒(5分钟)。
+> 如果不在`settings.conf`中指定，则默认值是`120`秒(2分钟)。
 3. **`brick_and_disable`**：设定是否在触发设备变砖时自动禁用该模块。默认情况下为`true`(启用)，你也可以设置为`false`以禁用该功能。
 > 当启用时，模块会在触发救砖模式时自我禁用以防止潜在问题。若禁用，则模块在检测到设备变砖时就**只会跳过挂载而不会自我禁用**，在排除`targets.txt`中的不稳定项目后即可自行重新启动，无需再进入Root管理器重新启用本模块。
 4. **`last_worked_target_list`**：最后一次正确目标列表，BloatVeil 会备份最新的能够启动系统的 `targets.txt`，并在检测到设备无法开机时尝试恢复该列表文件并重新启动设备，默认情况下为`true`(启用)。
