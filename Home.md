@@ -11,3 +11,8 @@ BloatVeil, 一个针对系统的预装软件们的消失戏法（预装软件，
 - 一个不修改系统分区的前提下“移除”预装软件的 Magisk 模块。
 - 在系统启动时，BloatVeil 将指定预装软件“掩盖在面纱下”，这样系统就不会加载它们。
 - *预装软件并没有被删除，它们只是在系统扫描时中“不在扫描清单里了”。*   
+## Supported Root Solution / 支持的 Root 方案
+- [Magisk](https://github.com/topjohnwu/Magisk) (Recommend!/推荐!)
+- [KernelSU](https://github.com/tiann/KernelSU)
+- [APatch](https://github.com/bmax121/APatch)   
+   
